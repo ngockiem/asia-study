@@ -1,0 +1,1273 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AsiaEdu — 1:1 Consultation Booking (Mobile)</title>
+  <link rel="icon" type="image/png" href="../../images/retina/asiaedu-favicon-3x.png">
+  <link rel="apple-touch-icon" href="../../images/retina/asiaedu-favicon-3x.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#78251F',
+        'on-primary': '#F4EFE6',
+        'accent': '#A43A30',
+        'on-accent': '#F4EFE6',
+        'surface': '#F4EFE6',
+        'on-surface': '#282522',
+        'surface-container-low': '#FAF7F2',
+        'surface-container': '#EAE1D3',
+        'sand': '#D7C7B3',
+        'on-sand': '#282522',
+        'on-surface-variant': '#5A524B',
+        'outline': '#8C7D70',
+        'outline-variant': '#D7C7B3',
+        'burgundy-deep': '#5C1B16',
+        'on-burgundy-deep': '#F4EFE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 1024px) {
+      h1, h2, h3, h4 { text-wrap: balance; }
+    }
+    p { text-wrap: pretty; }
+    #mobile-nav {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, visibility 360ms;
+    }
+    #mobile-nav.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+    }
+    #mobile-nav > div {
+      overflow: hidden;
+    }
+    #mobile-nav .mobile-nav-item {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease, background-color 200ms ease;
+    }
+    #mobile-nav.is-open .mobile-nav-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #mobile-nav.is-open .mobile-nav-item:nth-child(1) { transition-delay: 50ms; }
+    #mobile-nav.is-open .mobile-nav-item:nth-child(2) { transition-delay: 95ms; }
+    #mobile-nav.is-open .mobile-nav-item:nth-child(3) { transition-delay: 140ms; }
+    #mobile-nav.is-open .mobile-nav-item:nth-child(4) { transition-delay: 185ms; }
+    #mobile-nav.is-open .mobile-nav-item:nth-child(5) { transition-delay: 230ms; }
+    #mobile-nav .mobile-nav-footer {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 280ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #mobile-nav.is-open .mobile-nav-footer {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 260ms;
+    }
+    @keyframes petal-fall-rtl {
+      0% {
+        transform: translate3d(140px, -60px, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translate3d(-460px, 780px, 0) rotate(260deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+    .hero-petal {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: petal-fall-rtl linear infinite;
+      will-change: transform, opacity;
+    }
+    .custom-select-panel {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.985);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 180ms;
+    }
+    [data-select-open="true"] .custom-select-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .custom-select-chevron {
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-select-open="true"] .custom-select-chevron {
+      transform: rotate(180deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-petal {
+        animation: none;
+        opacity: 0.65;
+      }
+      [data-hero-slide],
+      .custom-select-panel,
+      .custom-select-chevron {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Transparent Editorial Header (Turns Burgundy on Scroll) -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-black/60 via-black/30 to-transparent text-on-primary transition-all duration-300">
+      <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../homepage-mobile/HomepageMobile.html" class="flex items-center gap-gutter-sm min-w-0 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface">
+          <svg class="w-8 h-8 shrink-0 text-on-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <!-- Stylized A with calligraphy brush tip -->
+            <path d="M13.5 5.5C14.6 5.2 15.8 5.5 16.4 6.7L22.2 24.5H18.4L16.3 17.8L12.6 18.8L10.7 24.2L8.4 22.8L13.5 5.5ZM14.6 10.6L13.1 15.8L15.6 15.1L14.6 10.6Z" fill="currentColor"></path>
+            <!-- Calligraphy brush nib at bottom-left -->
+            <path d="M9.6 22.4C7.8 23.4 6.2 25.0 4.6 26.2C6.4 26.5 8.6 25.8 10.1 24.1L9.6 22.4Z" fill="currentColor"></path>
+            <!-- Ascending 3-feather wing -->
+            <path d="M8.5 18.8C12.2 19.6 15.2 16.2 19.0 12.6C22.4 9.4 25.6 7.4 27.6 5.4C26.9 9.2 24.6 12.2 21.4 14.2C23.8 13.4 25.8 12.2 27.2 10.6C26.3 13.8 24.0 16.0 20.6 17.4C22.6 17.0 24.4 16.2 25.6 15.0C24.4 17.8 21.6 19.6 17.6 19.8C14.2 20.0 10.8 20.6 8.5 18.8Z" fill="currentColor"></path>
+            <!-- Sand gold accent ribbon -->
+            <path d="M12.8 18.5C16.2 17.8 19.4 15.2 23.6 11.4" stroke="#D7C7B3" stroke-width="1.2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-headline text-title-lg text-on-primary tracking-tight" data-design-text-token="title-lg">AsiaEdu</span>
+            <span class="font-label text-label-sm text-sand opacity-90 hidden sm:block" data-design-text-token="label-sm">Tư vấn Du học Châu Á</span>
+          </div>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../homepage-mobile/HomepageMobile.html" class="font-label text-label-md text-on-primary/85 hover:text-on-primary transition-colors pb-1 whitespace-nowrap" data-design-text-token="label-md">Trang chủ</a>
+          <a href="../country-guide-mobile/CountryGuideMobile.html" class="font-label text-label-md text-on-primary/85 hover:text-on-primary transition-colors pb-1 whitespace-nowrap" data-design-text-token="label-md">Quốc gia du học</a>
+          <a href="../university-directory-mobile/UniversityDirectoryMobile.html" class="font-label text-label-md text-on-primary/85 hover:text-on-primary transition-colors pb-1 whitespace-nowrap" data-design-text-token="label-md">Danh sách trường</a>
+          <a href="../scholarship-detail-mobile/ScholarshipDetailMobile.html" class="font-label text-label-md text-on-primary/85 hover:text-on-primary transition-colors pb-1 whitespace-nowrap" data-design-text-token="label-md">Học bổng du học</a>
+          <a href="../article-list-mobile/ArticleListMobile.html" class="font-label text-label-md text-on-primary/85 hover:text-on-primary transition-colors pb-1 whitespace-nowrap" data-design-text-token="label-md">Thông tin</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#booking-form-section" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-4 sm:px-gutter-lg py-2.5 rounded-full bg-surface text-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface">
+            <span data-design-text-token="label-md">Đặt lịch tư vấn</span>
+            <span class="material-symbols-outlined text-title-md hidden sm:inline-block" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu điều hướng" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-sand/45 bg-black/15 text-on-primary hover:bg-black/30 transition-all duration-300">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg transition-transform duration-300" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" aria-label="Menu di động" aria-hidden="true" class="lg:hidden bg-burgundy-deep/95 backdrop-blur-md border-t border-sand/25 shadow-xl">
+        <div>
+          <div class="px-gutter-md pt-4 pb-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between pb-1">
+              <span class="font-label text-label-sm uppercase tracking-widest text-sand/80" data-design-text-token="label-sm">Khám phá AsiaEdu</span>
+              <span class="font-headline italic text-body-sm text-sand/80">✦</span>
+            </div>
+
+            <div class="flex flex-col divide-y divide-sand/15 border-y border-sand/15">
+              <a href="../homepage-mobile/HomepageMobile.html" class="mobile-nav-item group flex items-center justify-between py-3 px-2 rounded-sm text-on-primary/90 hover:text-sand hover:bg-primary/25">
+                <div class="flex items-center gap-3">
+                  <span class="font-label text-label-sm text-sand/65 group-hover:text-sand tabular-nums" data-design-text-token="label-sm">01</span>
+                  <span class="font-headline text-title-lg" data-design-text-token="title-lg">Trang chủ</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-sand/55 group-hover:text-sand group-hover:translate-x-0.5 transition-all" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../country-guide-mobile/CountryGuideMobile.html" class="mobile-nav-item group flex items-center justify-between py-3 px-2 rounded-sm text-on-primary/90 hover:text-sand hover:bg-primary/25">
+                <div class="flex items-center gap-3">
+                  <span class="font-label text-label-sm text-sand/65 group-hover:text-sand tabular-nums" data-design-text-token="label-sm">02</span>
+                  <span class="font-headline text-title-lg" data-design-text-token="title-lg">Quốc gia du học</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-sand/55 group-hover:text-sand group-hover:translate-x-0.5 transition-all" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../university-directory-mobile/UniversityDirectoryMobile.html" class="mobile-nav-item group flex items-center justify-between py-3 px-2 rounded-sm text-on-primary/90 hover:text-sand hover:bg-primary/25">
+                <div class="flex items-center gap-3">
+                  <span class="font-label text-label-sm text-sand/65 group-hover:text-sand tabular-nums" data-design-text-token="label-sm">03</span>
+                  <span class="font-headline text-title-lg" data-design-text-token="title-lg">Danh sách trường</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-sand/55 group-hover:text-sand group-hover:translate-x-0.5 transition-all" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../scholarship-detail-mobile/ScholarshipDetailMobile.html" class="mobile-nav-item group flex items-center justify-between py-3 px-2 rounded-sm text-on-primary/90 hover:text-sand hover:bg-primary/25">
+                <div class="flex items-center gap-3">
+                  <span class="font-label text-label-sm text-sand/65 group-hover:text-sand tabular-nums" data-design-text-token="label-sm">04</span>
+                  <span class="font-headline text-title-lg" data-design-text-token="title-lg">Học bổng du học</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-sand/55 group-hover:text-sand group-hover:translate-x-0.5 transition-all" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../article-list-mobile/ArticleListMobile.html" class="mobile-nav-item group flex items-center justify-between py-3 px-2 rounded-sm text-on-primary/90 hover:text-sand hover:bg-primary/25">
+                <div class="flex items-center gap-3">
+                  <span class="font-label text-label-sm text-sand/65 group-hover:text-sand tabular-nums" data-design-text-token="label-sm">05</span>
+                  <span class="font-headline text-title-lg" data-design-text-token="title-lg">Thông tin</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-sand/55 group-hover:text-sand group-hover:translate-x-0.5 transition-all" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="mobile-nav-footer pt-1 flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm uppercase tracking-wider text-sand/75" data-design-text-token="label-sm">Tư vấn 1:1 miễn phí</span>
+                <span class="font-body text-body-sm text-on-primary/90 tabular-nums" data-design-text-token="body-sm">Hotline: 1800 1234</span>
+              </div>
+              <a href="#booking-form-section" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-sand transition-colors shrink-0">
+                <span data-design-text-token="label-md">Đặt lịch ngay</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. HERO — 40/60 EDITORIAL SPLIT -->
+      <section class="relative overflow-hidden bg-primary text-on-primary min-h-[580px] lg:min-h-[680px] pt-24 lg:pt-28 flex items-center border-b border-sand/20" style="background-color: #78251F;">
+        <!-- Layer 1: 40% Left — Deep Burgundy + 2 Detailed 2D Gold/Ivory Illustrations -->
+        <div class="absolute inset-y-0 left-0 w-full lg:w-[40%] z-0 pointer-events-none select-none overflow-hidden flex flex-col" style="background-color: #78251F;">
+          <div class="relative w-full h-1/2 overflow-hidden">
+            <img src="images/image_1.png" alt aria-hidden="true" class="w-full h-full object-cover object-center opacity-50 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-burgundy-deep/30 via-transparent to-primary/80" aria-hidden="true"></div>
+          </div>
+          <div class="relative w-full h-1/2 overflow-hidden">
+            <img src="images/image_2.png" alt aria-hidden="true" class="w-full h-full object-cover object-center opacity-50 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-deep/45 via-transparent to-primary/80" aria-hidden="true"></div>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-r from-burgundy-deep/90 via-primary/85 to-primary/50" aria-hidden="true"></div>
+        </div>
+
+        <!-- Layer 2: 60% Right — Automatic 3s Editorial Slideshow -->
+        <div id="hero-booking-slideshow" class="hidden lg:block absolute inset-y-0 right-0 w-[60%] overflow-hidden z-10 border-l border-sand/45 pointer-events-none select-none bg-burgundy-deep">
+          <img data-hero-slide src="images/image_3.png" alt="Không gian tư vấn du học AsiaEdu ngập tràn nắng sáng" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] opacity-100 transition-opacity duration-1000 ease-in-out">
+          <img data-hero-slide src="images/image_4.png" alt="Hồ sơ học bổng và sổ kế hoạch học tập trên bàn gỗ" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] opacity-0 transition-opacity duration-1000 ease-in-out">
+          <img data-hero-slide src="images/image_5.png" alt="Thư viện đại học Đông Á mùa hoa anh đào" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] opacity-0 transition-opacity duration-1000 ease-in-out">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20" aria-hidden="true"></div>
+        </div>
+
+        <!-- Animated SVG Falling Petals Layer -->
+        <svg class="hidden lg:block absolute inset-0 w-full h-full z-15 pointer-events-none select-none" viewBox="0 0 1440 660" fill="none" style="filter: drop-shadow(0 3px 8px rgba(40, 12, 10, 0.35));" aria-hidden="true">
+          <path class="hero-petal" style="animation-duration: 9.4s; animation-delay: -1.4s;" d="M1320 35 C1344 22, 1364 42, 1350 64 C1336 80, 1312 64, 1320 35 Z" fill="#FFE6EC" fill-opacity="0.96"></path>
+          <path class="hero-petal" style="animation-duration: 11.2s; animation-delay: -4.2s;" d="M1170 22 C1190 10, 1210 28, 1196 48 C1184 62, 1162 48, 1170 22 Z" fill="#F9B8C8" fill-opacity="0.92"></path>
+          <path class="hero-petal" style="animation-duration: 8.8s; animation-delay: -5.8s;" d="M1385 118 C1408 106, 1425 126, 1412 145 C1398 160, 1376 144, 1385 118 Z" fill="#FFF2F5" fill-opacity="0.95"></path>
+          <path class="hero-petal" style="animation-duration: 12.0s; animation-delay: -2.6s;" d="M1050 48 C1072 36, 1090 54, 1078 74 C1064 88, 1042 72, 1050 48 Z" fill="#FFE6EC" fill-opacity="0.9"></path>
+        </svg>
+
+        <!-- Foreground Editorial Content Container -->
+        <div class="relative z-30 w-full max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl py-section-md lg:py-section-lg">
+          <div class="w-full lg:w-[37%] flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="../homepage-mobile/HomepageMobile.html" class="sm:hidden inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase tracking-wider text-sand hover:text-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                <span>Trang chủ</span>
+              </a>
+              <span class="font-label text-label-sm uppercase tracking-widest text-sand" data-design-text-token="label-sm">TƯ VẤN CÁ NHÂN HÓA 1:1</span>
+            </div>
+
+            <h1 class="font-headline text-display-xl-mobile lg:text-display-xl text-on-primary font-semibold tracking-tight w-full lg:text-balance" data-design-text-token="display-xl">
+              Đặt lịch Tư vấn.
+            </h1>
+            <p class="font-headline italic text-title-lg lg:text-headline-md text-sand -mt-1 w-full lg:text-balance" data-design-text-token="title-lg">
+              cùng chuyên gia hồ sơ học bổng Châu Á
+            </p>
+            <p class="font-body text-body-lg text-on-primary/95 max-w-prose text-pretty" data-design-text-token="body-lg">
+              Đánh giá năng lực học bạ miễn phí, đối chiếu chỉ tiêu học bổng 30%–100% và xây dựng lộ trình 6–9 tháng riêng cho bạn.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#booking-form-section" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-surface text-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-sand">
+                <span data-design-text-token="label-lg">Đăng ký lịch hẹn</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#advisor-team" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-full border border-sand/60 text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-black/25">
+                <span data-design-text-token="label-lg">Đội ngũ cố vấn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PHIẾU ĐÁNH GIÁ HỒ SƠ & ĐẶT LỊCH TƯ VẤN (Warm Ivory #F4EFE6) -->
+      <section id="booking-form-section" class="bg-surface text-on-surface py-section-md lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <!-- Full-Width Header -->
+          <div class="w-full flex flex-col gap-gutter-xs pb-gutter-lg border-b border-outline-variant">
+            <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">ĐÁNH GIÁ HỒ SƠ MIỄN PHÍ</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Thông tin mục tiêu &amp; lịch hẹn của bạn.
+            </h2>
+            <p class="font-headline italic text-headline-md text-primary -mt-1" data-design-text-token="headline-md">
+              cố vấn chuyên trách từng quốc gia sẽ chuẩn bị sẵn danh sách trường và học bổng trước buổi gặp
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left 7/12: Interactive Booking Form -->
+            <div class="lg:col-span-7 bg-surface-container-low border border-outline-variant border-t-4 border-t-primary rounded-sm p-gutter-lg lg:p-gutter-xl shadow-sm overflow-visible">
+              <form id="consultation-booking-form" class="flex flex-col gap-gutter-lg">
+
+                <!-- Form Header Strip -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-gutter-md border-b border-outline-variant">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-sm uppercase tracking-widest text-accent" data-design-text-token="label-sm">Phiếu đăng ký tư vấn chuyên sâu</span>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hoàn tất trong 1 phút để cố vấn chuẩn bị sẵn lộ trình trước buổi hẹn</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                    <span>Phản hồi trong 30 phút</span>
+                  </span>
+                </div>
+
+                <!-- Target Country Pills -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <label class="font-label text-label-md uppercase tracking-wider text-on-surface" data-design-text-token="label-md">Quốc gia dự định du học</label>
+                  <div class="flex flex-wrap gap-gutter-sm" role="radiogroup" aria-label="Chọn quốc gia dự định du học">
+                    <button type="button" data-country-choice="Nhật Bản" aria-checked="true" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">temple_buddhist</span>
+                      <span>Nhật Bản</span>
+                    </button>
+                    <button type="button" data-country-choice="Hàn Quốc" aria-checked="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+                      <span>Hàn Quốc</span>
+                    </button>
+                    <button type="button" data-country-choice="Trung Quốc" aria-checked="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+                      <span>Trung Quốc</span>
+                    </button>
+                    <button type="button" data-country-choice="Đài Loan" aria-checked="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+                      <span>Đài Loan</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Academic Background -->
+                <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">Hồ sơ học tập hiện tại</span>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <!-- Custom Select: Level -->
+                    <div class="flex flex-col gap-1.5 relative z-10" data-custom-select data-select-open="false">
+                      <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bậc học quan tâm</span>
+                      <input type="hidden" id="cb-level" name="level" value="Cử nhân (Đại học)">
+                      <button type="button" data-select-trigger aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2.5 rounded-sm border border-outline bg-surface px-3.5 py-2.5 text-left transition-colors duration-state-change hover:border-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">school</span>
+                          <span class="flex flex-col min-w-0">
+                            <span data-select-label class="font-body text-body-md text-on-surface truncate">Cử nhân (Đại học)</span>
+                            <span data-select-sub class="font-body text-body-sm text-on-surface-variant truncate">Chương trình 4 năm · Tiếng Anh hoặc bản ngữ</span>
+                          </span>
+                        </span>
+                        <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0 custom-select-chevron" aria-hidden="true">expand_more</span>
+                      </button>
+                      <div data-select-panel role="listbox" aria-label="Bậc học quan tâm" class="custom-select-panel absolute left-0 right-0 top-full mt-1.5 rounded-sm border border-primary/30 bg-surface shadow-lg py-1.5 z-40">
+                        <button type="button" role="option" aria-selected="true" data-select-option data-value="Cử nhân (Đại học)" data-sub="Chương trình 4 năm · Tiếng Anh hoặc bản ngữ" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left bg-primary/5 hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Cử nhân (Đại học)</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Chương trình 4 năm · Tiếng Anh hoặc bản ngữ</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Thạc sĩ / Tiến sĩ" data-sub="Nghiên cứu &amp; chuyên sâu · Săn học bổng toàn phần" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Thạc sĩ / Tiến sĩ</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Nghiên cứu &amp; chuyên sâu · Săn học bổng toàn phần</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Hệ Dự bị tiếng / 1+4" data-sub="Bồi dưỡng ngôn ngữ trước khi vào chuyên ngành" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Hệ Dự bị tiếng / 1+4</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Bồi dưỡng ngôn ngữ trước khi vào chuyên ngành</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Trao đổi học kỳ / Ngắn hạn" data-sub="1–2 học kỳ hoặc khóa hè trải nghiệm" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Trao đổi học kỳ / Ngắn hạn</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">1–2 học kỳ hoặc khóa hè trải nghiệm</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Custom Select: GPA -->
+                    <div class="flex flex-col gap-1.5 relative z-10" data-custom-select data-select-open="false">
+                      <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Điểm trung bình (GPA hiện tại)</span>
+                      <input type="hidden" id="cb-gpa" name="gpa" value="Từ 8.5/10 trở lên">
+                      <button type="button" data-select-trigger aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2.5 rounded-sm border border-outline bg-surface px-3.5 py-2.5 text-left transition-colors duration-state-change hover:border-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">workspace_premium</span>
+                          <span class="flex flex-col min-w-0">
+                            <span data-select-label class="font-body text-body-md text-on-surface truncate">Từ 8.5/10 trở lên</span>
+                            <span data-select-sub class="font-body text-body-sm text-on-surface-variant truncate">Lợi thế cạnh tranh học bổng toàn phần &amp; top trường</span>
+                          </span>
+                        </span>
+                        <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0 custom-select-chevron" aria-hidden="true">expand_more</span>
+                      </button>
+                      <div data-select-panel role="listbox" aria-label="Điểm trung bình GPA" class="custom-select-panel absolute left-0 right-0 top-full mt-1.5 rounded-sm border border-primary/30 bg-surface shadow-lg py-1.5 z-40">
+                        <button type="button" role="option" aria-selected="true" data-select-option data-value="Từ 8.5/10 trở lên" data-sub="Lợi thế cạnh tranh học bổng toàn phần &amp; top trường" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left bg-primary/5 hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Từ 8.5/10 trở lên</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Lợi thế cạnh tranh học bổng toàn phần &amp; top trường</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="7.5 – 8.4/10" data-sub="Đủ chuẩn xét học bổng bán phần &amp; miễn giảm học phí" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">7.5 – 8.4/10</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Đủ chuẩn xét học bổng bán phần &amp; miễn giảm học phí</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="6.5 – 7.4/10" data-sub="Phù hợp lộ trình dự bị tiếng hoặc trường đối tác" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">6.5 – 7.4/10</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Phù hợp lộ trình dự bị tiếng hoặc trường đối tác</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Chưa tổng kết / Đang học THPT" data-sub="Dùng học bạ 5 học kỳ gần nhất để ước lượng" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Chưa tổng kết / Đang học THPT</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Dùng học bạ 5 học kỳ gần nhất để ước lượng</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Language & Intake -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="cb-language" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Chứng chỉ ngoại ngữ</label>
+                      <div class="relative flex items-center">
+                        <span class="material-symbols-outlined text-title-md text-primary absolute left-3.5 pointer-events-none" aria-hidden="true">translate</span>
+                        <input id="cb-language" name="language" type="text" placeholder="Ví dụ: IELTS 6.5, JLPT N3, TOPIK 3..." class="w-full rounded-sm border border-outline bg-surface pl-11 pr-3.5 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary">
+                      </div>
+                    </div>
+
+                    <!-- Custom Select: Intake -->
+                    <div class="flex flex-col gap-1.5 relative z-10" data-custom-select data-select-open="false">
+                      <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kỳ nhập học dự kiến</span>
+                      <input type="hidden" id="cb-intake" name="intake" value="Kỳ tháng 9/2026">
+                      <button type="button" data-select-trigger aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2.5 rounded-sm border border-outline bg-surface px-3.5 py-2 text-left transition-colors duration-state-change hover:border-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">calendar_month</span>
+                          <span class="flex flex-col min-w-0">
+                            <span data-select-label class="font-body text-body-md text-on-surface truncate">Kỳ tháng 9/2026</span>
+                            <span data-select-sub class="font-body text-body-sm text-on-surface-variant truncate">Kỳ chính mùa thu · Hạn nộp hồ sơ ưu tiên</span>
+                          </span>
+                        </span>
+                        <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0 custom-select-chevron" aria-hidden="true">expand_more</span>
+                      </button>
+                      <div data-select-panel role="listbox" aria-label="Kỳ nhập học dự kiến" class="custom-select-panel absolute left-0 right-0 top-full mt-1.5 rounded-sm border border-primary/30 bg-surface shadow-lg py-1.5 z-40">
+                        <button type="button" role="option" aria-selected="true" data-select-option data-value="Kỳ tháng 9/2026" data-sub="Kỳ chính mùa thu · Hạn nộp hồ sơ ưu tiên" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left bg-primary/5 hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Kỳ tháng 9/2026</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Kỳ chính mùa thu · Hạn nộp hồ sơ ưu tiên</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Kỳ tháng 3–4/2027" data-sub="Kỳ mùa xuân (Nhật Bản, Hàn Quốc)" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Kỳ tháng 3–4/2027</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Kỳ mùa xuân (Nhật Bản, Hàn Quốc)</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Kỳ tháng 9/2027" data-sub="Chuẩn bị sớm 12–15 tháng cho học bổng lớn" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Kỳ tháng 9/2027</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Chuẩn bị sớm 12–15 tháng cho học bổng lớn</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Cần cố vấn gợi ý thời điểm" data-sub="Sắp xếp theo tiến độ ngoại ngữ hiện tại" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Cần cố vấn gợi ý thời điểm</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Sắp xếp theo tiến độ ngoại ngữ hiện tại</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Contact Information & Appointment -->
+                <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">Thông tin liên hệ &amp; lịch hẹn</span>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="cb-fullname" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Họ và tên học viên / phụ huynh</label>
+                      <div class="relative flex items-center">
+                        <span class="material-symbols-outlined text-title-md text-primary absolute left-3.5 pointer-events-none" aria-hidden="true">person</span>
+                        <input id="cb-fullname" name="fullname" type="text" required placeholder="Nguyễn Minh Anh" class="w-full rounded-sm border border-outline bg-surface pl-11 pr-3.5 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary">
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="cb-phone" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Số điện thoại / Zalo</label>
+                      <div class="relative flex items-center">
+                        <span class="material-symbols-outlined text-title-md text-primary absolute left-3.5 pointer-events-none" aria-hidden="true">call</span>
+                        <input id="cb-phone" name="phone" type="tel" required placeholder="0912 345 678" class="w-full rounded-sm border border-outline bg-surface pl-11 pr-3.5 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Consultation Format & Office -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <!-- Custom Select: Format -->
+                    <div class="flex flex-col gap-1.5 relative z-10" data-custom-select data-select-open="false">
+                      <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Hình thức tư vấn</span>
+                      <input type="hidden" id="cb-format" name="format" value="Gặp trực tiếp tại văn phòng">
+                      <button type="button" data-select-trigger aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2.5 rounded-sm border border-outline bg-surface px-3.5 py-2.5 text-left transition-colors duration-state-change hover:border-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">forum</span>
+                          <span class="flex flex-col min-w-0">
+                            <span data-select-label class="font-body text-body-md text-on-surface truncate">Gặp trực tiếp tại văn phòng</span>
+                            <span data-select-sub class="font-body text-body-sm text-on-surface-variant truncate">Trao đổi 1:1 cùng cố vấn &amp; xem tài liệu mẫu</span>
+                          </span>
+                        </span>
+                        <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0 custom-select-chevron" aria-hidden="true">expand_more</span>
+                      </button>
+                      <div data-select-panel role="listbox" aria-label="Hình thức tư vấn" class="custom-select-panel absolute left-0 right-0 top-full mt-1.5 rounded-sm border border-primary/30 bg-surface shadow-lg py-1.5 z-40">
+                        <button type="button" role="option" aria-selected="true" data-select-option data-value="Gặp trực tiếp tại văn phòng" data-sub="Trao đổi 1:1 cùng cố vấn &amp; xem tài liệu mẫu" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left bg-primary/5 hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Gặp trực tiếp tại văn phòng</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Trao đổi 1:1 cùng cố vấn &amp; xem tài liệu mẫu</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Tư vấn trực tuyến qua Google Meet / Zoom" data-sub="Chia sẻ màn hình lộ trình &amp; danh sách trường" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Tư vấn trực tuyến qua Google Meet / Zoom</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Chia sẻ màn hình lộ trình &amp; danh sách trường</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Gọi điện / Trao đổi qua Zalo" data-sub="Tư vấn nhanh 20–30 phút theo khung giờ linh hoạt" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Gọi điện / Trao đổi qua Zalo</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Tư vấn nhanh 20–30 phút theo khung giờ linh hoạt</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Custom Select: Office -->
+                    <div class="flex flex-col gap-1.5 relative z-10" data-custom-select data-select-open="false">
+                      <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Địa điểm tiếp đón</span>
+                      <input type="hidden" id="cb-office" name="office" value="TP. Hồ Chí Minh — Quận 3 (Trực tiếp)">
+                      <button type="button" data-select-trigger aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2.5 rounded-sm border border-outline bg-surface px-3.5 py-2.5 text-left transition-colors duration-state-change hover:border-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">location_on</span>
+                          <span class="flex flex-col min-w-0">
+                            <span data-select-label class="font-body text-body-md text-on-surface truncate">TP. Hồ Chí Minh — Quận 3 (Trực tiếp)</span>
+                            <span data-select-sub class="font-body text-body-sm text-on-surface-variant truncate">142 Nguyễn Đình Chiểu, P. Võ Thị Sáu</span>
+                          </span>
+                        </span>
+                        <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0 custom-select-chevron" aria-hidden="true">expand_more</span>
+                      </button>
+                      <div data-select-panel role="listbox" aria-label="Địa điểm tiếp đón" class="custom-select-panel absolute left-0 right-0 top-full mt-1.5 rounded-sm border border-primary/30 bg-surface shadow-lg py-1.5 z-40">
+                        <button type="button" role="option" aria-selected="true" data-select-option data-value="TP. Hồ Chí Minh — Quận 3 (Trực tiếp)" data-sub="142 Nguyễn Đình Chiểu, P. Võ Thị Sáu" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left bg-primary/5 hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">TP. Hồ Chí Minh — Quận 3 (Trực tiếp)</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">142 Nguyễn Đình Chiểu, P. Võ Thị Sáu</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">check</span>
+                        </button>
+                        <button type="button" role="option" aria-selected="false" data-select-option data-value="Tư vấn trực tuyến toàn quốc (Google Meet / Zoom)" data-sub="Áp dụng cho học viên các tỉnh thành khác" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors">
+                          <span class="flex flex-col min-w-0">
+                            <span class="font-body text-body-md text-on-surface">Tư vấn trực tuyến toàn quốc (Google Meet / Zoom)</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Áp dụng cho học viên các tỉnh thành khác</span>
+                          </span>
+                          <span data-select-check class="material-symbols-outlined text-title-md text-primary shrink-0 opacity-0" aria-hidden="true">check</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="cb-note" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ngành học mong muốn hoặc câu hỏi thêm</label>
+                  <textarea id="cb-note" name="note" rows="3" placeholder="Ví dụ: Em muốn tìm học bổng ngành Trí tuệ nhân tạo hoặc Quản trị kinh doanh tại Tokyo/Seoul với ngân sách gia đình khoảng 250 triệu/năm..." class="w-full rounded-sm border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">✦ Hoàn toàn miễn phí · Bảo mật thông tin hồ sơ</span>
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy-deep">
+                    <span data-design-text-token="label-lg">Xác nhận đặt lịch tư vấn</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Interactive Submission Confirmation Panel -->
+              <div id="booking-confirmation" hidden class="mt-gutter-lg p-gutter-lg rounded-sm bg-surface border border-primary/40 border-t-4 border-t-primary flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-2 text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Đã tiếp nhận yêu cầu đặt lịch tư vấn</h3>
+                </div>
+                <p id="booking-confirmation-summary" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+                <div class="pt-gutter-xs">
+                  <button type="button" id="booking-reset-btn" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-accent transition-colors">
+                    <span data-design-text-token="label-md">Điều chỉnh thông tin lịch hẹn</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5/12: Benefits & Office Directory -->
+            <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="bg-surface-container-low border border-primary/35 border-t-4 border-t-primary rounded-sm p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+                <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-widest text-accent" data-design-text-token="label-sm">QUYỀN LỢI BUỔI TƯ VẤN</span>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bạn nhận được gì sau 45 phút trao đổi?</h3>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">fact_check</span>
+                    <span><strong class="text-on-surface">Chấm điểm hồ sơ thực tế:</strong> Đánh giá thế mạnh học bạ, ngoại ngữ và hoạt động ngoại khóa theo chuẩn xét tuyển từng trường.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">school</span>
+                    <span><strong class="text-on-surface">Danh sách 3–5 trường mục tiêu:</strong> Phân tầng rõ trường an toàn, trường vừa sức và trường săn học bổng cao.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">calculate</span>
+                    <span><strong class="text-on-surface">Bảng dự trù tài chính chi tiết:</strong> Học phí sau miễn giảm, sinh hoạt phí từng thành phố và nguồn thu nhập làm thêm hợp pháp.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">calendar_month</span>
+                    <span><strong class="text-on-surface">Lộ trình mốc thời gian:</strong> Lịch thi chứng chỉ, hạn nộp đơn học bổng và thời điểm chuẩn bị hồ sơ tài chính.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-surface-container border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">VĂN PHÒNG TIẾP ĐÓN TRỰC TIẾP</span>
+                <div class="flex flex-col gap-2.5 font-body text-body-sm text-on-surface">
+                  <div class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                    <span><strong>TP. Hồ Chí Minh:</strong> Tầng 9, 142 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3</span>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">mail</span>
+                    <span><strong>Email:</strong> tuvan@asiaedu.vn</span>
+                  </div>
+                </div>
+                <div class="pt-gutter-xs border-t border-outline flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-on-surface">
+                  <span><strong>Hotline:</strong> 1800 1234</span>
+                  <span><strong>Giờ làm việc:</strong> 08:30 – 20:30</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ĐỘI NGŨ CỐ VẤN CHUYÊN TRÁCH QUỐC GIA (Warm Sand #EAE1D3) -->
+      <section id="advisor-team" class="bg-surface-container text-on-surface py-section-md lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="w-full flex flex-col gap-gutter-xs pb-gutter-lg border-b border-outline">
+            <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">ĐỘI NGŨ CHUYÊN GIA ĐỒNG HÀNH</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Cố vấn chuyên trách từng quốc gia.
+            </h2>
+            <p class="font-headline italic text-headline-md text-primary -mt-1" data-design-text-token="headline-md">
+              trực tiếp đồng hành từ khâu chọn trường, biên tập bài luận đến phỏng vấn học bổng
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+            <!-- Advisor 1: Japan -->
+            <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden shadow-sm flex flex-col h-full">
+              <div class="relative aspect-[3/4] overflow-hidden bg-burgundy-deep">
+                <img src="images/image_6.png" alt="Cố vấn Nhật Bản Minh Thư tại AsiaEdu" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-t from-burgundy-deep/85 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-surface/95 text-primary font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Chuyên trách Nhật Bản</span>
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ThS. Minh Thư</h3>
+                  <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Cựu học giả MEXT · ĐH Tokyo</span>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    8 năm cố vấn hồ sơ MEXT, PEAK và EJU cho học sinh Việt Nam trúng tuyển UTokyo, Waseda, Kyoto.
+                  </p>
+                </div>
+                <span class="font-label text-label-sm text-primary pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">✦ 140+ suất học bổng Nhật Bản</span>
+              </div>
+            </article>
+
+            <!-- Advisor 2: Korea -->
+            <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden shadow-sm flex flex-col h-full">
+              <div class="relative aspect-[3/4] overflow-hidden bg-burgundy-deep">
+                <img src="images/image_7.png" alt="Cố vấn Hàn Quốc Hoàng Nam tại AsiaEdu" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-t from-burgundy-deep/85 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-sand text-on-sand font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Chuyên trách Hàn Quốc</span>
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ThS. Hoàng Nam</h3>
+                  <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Tốt nghiệp ĐH Yonsei (UIC)</span>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    Chuyên sâu học bổng GKS, hệ tiếng Anh UIC và chiến lược luyện phỏng vấn nhóm trường SKY tại Seoul.
+                  </p>
+                </div>
+                <span class="font-label text-label-sm text-primary pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">✦ 115+ hồ sơ GKS &amp; SKY thành công</span>
+              </div>
+            </article>
+
+            <!-- Advisor 3: China -->
+            <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden shadow-sm flex flex-col h-full">
+              <div class="relative aspect-[3/4] overflow-hidden bg-burgundy-deep">
+                <img src="images/image_8.png" alt="Cố vấn Trung Quốc Lan Phương tại AsiaEdu" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-t from-burgundy-deep/85 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-surface/95 text-primary font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Chuyên trách Trung Quốc</span>
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ThS. Lan Phương</h3>
+                  <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Học bổng CSC · ĐH Phúc Đán</span>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    Am hiểu quy trình nộp học bổng Chính phủ CSC, CIS và xin thư giới thiệu giáo sư khối C9.
+                  </p>
+                </div>
+                <span class="font-label text-label-sm text-primary pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">✦ 160+ suất CSC &amp; Khổng Tử</span>
+              </div>
+            </article>
+
+            <!-- Advisor 4: Taiwan -->
+            <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden shadow-sm flex flex-col h-full">
+              <div class="relative aspect-[3/4] overflow-hidden bg-burgundy-deep">
+                <img src="images/image_9.png" alt="Cố vấn Đài Loan Quốc Bảo tại AsiaEdu" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-t from-burgundy-deep/85 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-sand text-on-sand font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Chuyên trách Đài Loan</span>
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ThS. Quốc Bảo</h3>
+                  <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Thạc sĩ Kỹ thuật · ĐH Quốc gia Đài Loan</span>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    Định hướng ngành bán dẫn, học bổng Bộ Giáo dục MOE và lộ trình Hệ 1+4 dành cho học sinh THPT.
+                  </p>
+                </div>
+                <span class="font-label text-label-sm text-primary pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">✦ 95+ học bổng MOE &amp; NTU</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. QUY TRÌNH ĐỒNG HÀNH & CÂU HỎI THƯỜNG GẶP (Warm Ivory #F4EFE6) -->
+      <section id="booking-faq" class="bg-surface text-on-surface py-section-md lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="w-full flex flex-col gap-gutter-xs pb-gutter-lg border-b border-outline-variant">
+            <span class="font-label text-label-sm uppercase tracking-widest text-primary" data-design-text-token="label-sm">CÂU HỎI THƯỜNG GẶP KHI ĐẶT LỊCH</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Giải đáp nhanh trước buổi tư vấn.
+            </h2>
+            <p class="font-headline italic text-headline-md text-primary -mt-1" data-design-text-token="headline-md">
+              những điều phụ huynh và học viên thường quan tâm khi bắt đầu tìm hiểu hồ sơ
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <div class="p-gutter-lg rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent" data-design-text-token="label-sm">CHUẨN BỊ GÌ TRƯỚC BUỔI GẶP?</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Chỉ cần mang theo bảng điểm gần nhất.</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Bạn không cần chuẩn bị hồ sơ hoàn chỉnh ngay từ đầu. Cố vấn sẽ giúp bạn rà soát học bạ, dự kiến mức học bổng phù hợp và hướng dẫn từng bước bổ sung chứng chỉ còn thiếu.
+                </p>
+                <div class="flex flex-col gap-2 pt-gutter-xs border-t border-outline-variant font-body text-body-sm text-on-surface">
+                  <span>✦ Học bạ THPT hoặc bảng điểm đại học (bản ảnh)</span>
+                  <span>✦ Chứng chỉ ngoại ngữ hiện có (nếu có)</span>
+                  <span>✦ Dự kiến ngân sách gia đình mỗi năm</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <article data-faq-item class="bg-surface-container-low border border-primary/40 rounded-sm shadow-sm">
+                <button type="button" data-faq-toggle aria-expanded="true" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Buổi tư vấn và đánh giá hồ sơ 1:1 có mất phí không?</span>
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">expand_less</span>
+                </button>
+                <div class="px-gutter-lg pb-gutter-md font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-gutter-sm" data-design-text-token="body-sm">
+                  Hoàn toàn miễn phí. Bạn được trao đổi 45 phút cùng chuyên gia quốc gia để nhận danh sách trường gợi ý, mức học bổng khả thi và bảng dự trù chi phí trước khi quyết định đồng hành làm hồ sơ.
+                </div>
+              </article>
+
+              <article data-faq-item class="bg-surface-container-low border border-outline-variant hover:border-primary/40 rounded-sm transition-colors">
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Chưa có chứng chỉ ngoại ngữ (JLPT/TOPIK/HSK) có đặt lịch được không?</span>
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">expand_more</span>
+                </button>
+                <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-gutter-sm" data-design-text-token="body-sm">
+                  Hoàn toàn được. Cố vấn sẽ thiết kế lộ trình học ngoại ngữ song song với thời gian chuẩn bị hồ sơ, hoặc gợi ý các chương trình hệ tiếng Anh và hệ dự bị 1+4 không yêu cầu chứng chỉ đầu vào ngay.
+                </div>
+              </article>
+
+              <article data-faq-item class="bg-surface-container-low border border-outline-variant hover:border-primary/40 rounded-sm transition-colors">
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Phụ huynh ở tỉnh xa có thể tham gia tư vấn cùng con qua hình thức nào?</span>
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">expand_more</span>
+                </button>
+                <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-gutter-sm" data-design-text-token="body-sm">
+                  AsiaEdu tổ chức các buổi họp trực tuyến 3 bên (Phụ huynh – Học viên – Cố vấn) qua Google Meet hoặc Zoom vào khung giờ linh hoạt buổi tối và cuối tuần, kèm bản tóm tắt lộ trình gửi qua Zalo/Email.
+                </div>
+              </article>
+
+              <article data-faq-item class="bg-surface-container-low border border-outline-variant hover:border-primary/40 rounded-sm transition-colors">
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sau khi đặt lịch bao lâu thì trung tâm liên hệ xác nhận?</span>
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">expand_more</span>
+                </button>
+                <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-gutter-sm" data-design-text-token="body-sm">
+                  Trong giờ làm việc (08:30 – 20:30), chuyên viên phụ trách quốc gia sẽ liên hệ qua điện thoại hoặc Zalo trong vòng 30 phút để chốt khung giờ phù hợp nhất với bạn.
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. CAM KẾT ĐỒNG HÀNH & LIÊN HỆ NHANH (Deep Burgundy #78251F + Seamless Corner 2D Artworks) -->
+      <section class="relative overflow-hidden bg-primary text-on-primary py-section-md lg:py-section-lg border-b border-sand/20" style="background-color: #78251F;">
+        <img src="images/image_10.png" alt aria-hidden="true" class="hidden md:block absolute top-0 right-0 w-72 lg:w-[400px] h-44 lg:h-56 object-cover object-center opacity-20 pointer-events-none select-none mix-blend-lighten" style="-webkit-mask-image: radial-gradient(ellipse 80% 80% at 85% 15%, #000 25%, transparent 72%); mask-image: radial-gradient(ellipse 80% 80% at 85% 15%, #000 25%, transparent 72%);">
+        <img src="images/image_11.png" alt aria-hidden="true" class="hidden md:block absolute bottom-0 left-0 w-64 lg:w-[320px] h-48 lg:h-56 object-cover object-left-bottom opacity-20 pointer-events-none select-none mix-blend-lighten" style="-webkit-mask-image: radial-gradient(ellipse 75% 75% at 15% 85%, #000 20%, transparent 68%); mask-image: radial-gradient(ellipse 75% 75% at 15% 85%, #000 20%, transparent 68%);">
+
+        <div class="relative z-10 max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-widest text-sand" data-design-text-token="label-sm">CAM KẾT MINH BẠCH TỪ ASIAEDU</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">
+              Khởi đầu đúng lộ trình, vững tâm chạm học bổng.
+            </h2>
+            <p class="font-body text-body-lg text-on-primary text-pretty" data-design-text-token="body-lg">
+              Cần trao đổi gấp về hạn nộp hồ sơ kỳ sắp tới? Gọi trực tiếp tổng đài miễn phí 1800 1234 để kết nối ngay với cố vấn trực tuyến.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <a href="#booking-form-section" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-3.5 rounded-full bg-surface text-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-sand">
+              <span data-design-text-token="label-lg">Đặt lịch tư vấn ngay</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+            </a>
+            <a href="../scholarship-detail-mobile/ScholarshipDetailMobile.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3.5 rounded-full border border-sand/60 text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-black/25">
+              <span data-design-text-token="label-lg">Xem học bổng</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. FOOTER (Deep Burgundy #5C1B16) -->
+    <footer class="bg-burgundy-deep text-on-burgundy-deep border-t border-sand/30">
+      <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <a href="../homepage-mobile/HomepageMobile.html" class="flex items-center gap-gutter-sm">
+          <svg class="w-7 h-7 text-on-burgundy-deep shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M13.5 5.5C14.6 5.2 15.8 5.5 16.4 6.7L22.2 24.5H18.4L16.3 17.8L12.6 18.8L10.7 24.2L8.4 22.8L13.5 5.5ZM14.6 10.6L13.1 15.8L15.6 15.1L14.6 10.6Z" fill="currentColor"></path>
+            <path d="M9.6 22.4C7.8 23.4 6.2 25.0 4.6 26.2C6.4 26.5 8.6 25.8 10.1 24.1L9.6 22.4Z" fill="currentColor"></path>
+            <path d="M8.5 18.8C12.2 19.6 15.2 16.2 19.0 12.6C22.4 9.4 25.6 7.4 27.6 5.4C26.9 9.2 24.6 12.2 21.4 14.2C23.8 13.4 25.8 12.2 27.2 10.6C26.3 13.8 24.0 16.0 20.6 17.4C22.6 17.0 24.4 16.2 25.6 15.0C24.4 17.8 21.6 19.6 17.6 19.8C14.2 20.0 10.8 20.6 8.5 18.8Z" fill="currentColor"></path>
+            <path d="M12.8 18.5C16.2 17.8 19.4 15.2 23.6 11.4" stroke="#D7C7B3" stroke-width="1.2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-burgundy-deep leading-none" data-design-text-token="title-lg">AsiaEdu</span>
+            <span class="font-label text-label-sm uppercase tracking-widest text-sand leading-none mt-1" data-design-text-token="label-sm">Tư vấn Du học Châu Á</span>
+          </div>
+        </a>
+
+        <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-x-gutter-xl gap-y-2.5 w-full md:w-auto md:flex md:flex-wrap md:items-center md:gap-gutter-lg">
+          <a href="../homepage-mobile/HomepageMobile.html" class="font-body text-body-sm text-on-burgundy-deep opacity-85 hover:opacity-100" data-design-text-token="body-sm">Trang chủ</a>
+          <a href="../country-guide-mobile/CountryGuideMobile.html" class="font-body text-body-sm text-on-burgundy-deep opacity-85 hover:opacity-100" data-design-text-token="body-sm">Quốc gia du học</a>
+          <a href="../university-directory-mobile/UniversityDirectoryMobile.html" class="font-body text-body-sm text-on-burgundy-deep opacity-85 hover:opacity-100" data-design-text-token="body-sm">Danh sách trường</a>
+          <a href="../scholarship-detail-mobile/ScholarshipDetailMobile.html" class="font-body text-body-sm text-on-burgundy-deep opacity-85 hover:opacity-100" data-design-text-token="body-sm">Học bổng du học</a>
+          <a href="../consultation-booking-mobile/ConsultationBookingMobile.html" class="font-body text-body-sm text-on-burgundy-deep opacity-85 hover:opacity-100" data-design-text-token="body-sm">Đặt lịch tư vấn</a>
+        </nav>
+
+        <div class="flex items-center justify-between w-full md:w-auto gap-gutter-md pt-gutter-sm border-t border-sand/15 md:pt-0 md:border-t-0">
+          <span class="font-label text-label-sm text-sand tracking-wider" data-design-text-token="label-sm">FB · YT · ZL</span>
+          <span class="font-body text-body-sm text-on-burgundy-deep opacity-80 tabular-nums" data-design-text-token="body-sm">Hotline: 1800 1234</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Automatic 3s gentle crossfade slideshow for Hero backdrop
+      const heroSlides = Array.from(document.querySelectorAll('[data-hero-slide]'));
+      if (heroSlides.length > 1) {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentSlide = 0;
+        if (!prefersReduced) {
+          setInterval(function () {
+            heroSlides[currentSlide].classList.remove('opacity-100');
+            heroSlides[currentSlide].classList.add('opacity-0');
+            currentSlide = (currentSlide + 1) % heroSlides.length;
+            heroSlides[currentSlide].classList.remove('opacity-0');
+            heroSlides[currentSlide].classList.add('opacity-100');
+          }, 3000);
+        }
+      }
+
+      // Custom animated select dropdowns
+      const customSelects = Array.from(document.querySelectorAll('[data-custom-select]'));
+
+      function closeAllSelects(exceptNode) {
+        customSelects.forEach(function (selectEl) {
+          if (selectEl !== exceptNode) {
+            selectEl.setAttribute('data-select-open', 'false');
+            selectEl.classList.remove('z-30');
+            selectEl.classList.add('z-10');
+            const trig = selectEl.querySelector('[data-select-trigger]');
+            if (trig) trig.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      customSelects.forEach(function (selectEl) {
+        const trigger = selectEl.querySelector('[data-select-trigger]');
+        const hiddenInput = selectEl.querySelector('input[type="hidden"]');
+        const labelEl = selectEl.querySelector('[data-select-label]');
+        const subEl = selectEl.querySelector('[data-select-sub]');
+        const options = Array.from(selectEl.querySelectorAll('[data-select-option]'));
+
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = selectEl.getAttribute('data-select-open') === 'true';
+          closeAllSelects(selectEl);
+          if (isOpen) {
+            selectEl.setAttribute('data-select-open', 'false');
+            selectEl.classList.remove('z-30');
+            selectEl.classList.add('z-10');
+            trigger.setAttribute('aria-expanded', 'false');
+          } else {
+            selectEl.setAttribute('data-select-open', 'true');
+            selectEl.classList.remove('z-10');
+            selectEl.classList.add('z-30');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        options.forEach(function (opt) {
+          opt.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const val = opt.getAttribute('data-value') || '';
+            const sub = opt.getAttribute('data-sub') || '';
+
+            if (hiddenInput) hiddenInput.value = val;
+            if (labelEl) labelEl.textContent = val;
+            if (subEl) subEl.textContent = sub;
+
+            options.forEach(function (item) {
+              const isSelected = item === opt;
+              item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+              const check = item.querySelector('[data-select-check]');
+              if (isSelected) {
+                item.classList.add('bg-primary/5');
+                if (check) check.classList.remove('opacity-0');
+              } else {
+                item.classList.remove('bg-primary/5');
+                if (check) check.classList.add('opacity-0');
+              }
+            });
+
+            selectEl.setAttribute('data-select-open', 'false');
+            selectEl.classList.remove('z-30');
+            selectEl.classList.add('z-10');
+            trigger.setAttribute('aria-expanded', 'false');
+          });
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-custom-select]')) {
+          closeAllSelects(null);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          const openSelect = document.querySelector('[data-custom-select][data-select-open="true"]');
+          closeAllSelects(null);
+          if (openSelect) {
+            const trig = openSelect.querySelector('[data-select-trigger]');
+            if (trig) trig.focus();
+          }
+        }
+      });
+
+      // Country choice pills inside booking form
+      const countryBtns = Array.from(document.querySelectorAll('[data-country-choice]'));
+      let selectedCountry = 'Nhật Bản';
+      const activeClasses = ['bg-primary', 'text-on-primary'];
+      const inactiveClasses = ['border', 'border-outline-variant', 'bg-surface', 'text-on-surface-variant', 'hover:border-primary', 'hover:text-primary'];
+
+      countryBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedCountry = btn.getAttribute('data-country-choice') || 'Nhật Bản';
+          countryBtns.forEach(function (item) {
+            const isSelected = item === btn;
+            item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              item.classList.remove.apply(item.classList, inactiveClasses);
+              item.classList.add.apply(item.classList, activeClasses);
+            } else {
+              item.classList.remove.apply(item.classList, activeClasses);
+              item.classList.add.apply(item.classList, inactiveClasses);
+            }
+          });
+        });
+      });
+
+      // Booking form submit handler
+      const bookingForm = document.getElementById('consultation-booking-form');
+      const confirmationBox = document.getElementById('booking-confirmation');
+      const confirmationSummary = document.getElementById('booking-confirmation-summary');
+      const resetBtn = document.getElementById('booking-reset-btn');
+
+      if (bookingForm && confirmationBox && confirmationSummary) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('cb-fullname');
+          const levelSelect = document.getElementById('cb-level');
+          const formatSelect = document.getElementById('cb-format');
+          const fullName = nameInput && nameInput.value ? nameInput.value.trim() : 'Bạn';
+          const level = levelSelect ? levelSelect.value : 'Cử nhân';
+          const format = formatSelect ? formatSelect.value : 'Tư vấn 1:1';
+          confirmationSummary.textContent =
+            'Cảm ơn ' + fullName + '! Cố vấn chuyên trách ' + selectedCountry +
+            ' (' + level + ') sẽ liên hệ xác nhận lịch ' + format.toLowerCase() +
+            ' trong vòng 30 phút làm việc.';
+          bookingForm.setAttribute('hidden', '');
+          confirmationBox.removeAttribute('hidden');
+        });
+      }
+
+      if (resetBtn && bookingForm && confirmationBox) {
+        resetBtn.addEventListener('click', function () {
+          confirmationBox.setAttribute('hidden', '');
+          bookingForm.removeAttribute('hidden');
+        });
+      }
+
+      // FAQ Accordion
+      const faqToggles = Array.from(document.querySelectorAll('[data-faq-toggle]'));
+      faqToggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const item = toggle.closest('[data-faq-item]');
+          const panel = toggle.nextElementSibling;
+          const icon = toggle.querySelector('.material-symbols-outlined');
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (item) {
+            if (expanded) {
+              item.classList.remove('border-primary/40', 'shadow-sm');
+              item.classList.add('border-outline-variant', 'hover:border-primary/40');
+            } else {
+              item.classList.remove('border-outline-variant', 'hover:border-primary/40');
+              item.classList.add('border-primary/40', 'shadow-sm');
+            }
+          }
+          if (panel) {
+            if (expanded) {
+              panel.setAttribute('hidden', '');
+            } else {
+              panel.removeAttribute('hidden');
+            }
+          }
+          if (icon) {
+            icon.textContent = expanded ? 'expand_more' : 'expand_less';
+          }
+        });
+      });
+
+      // Mobile menu toggle with smooth editorial drawer animation
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      const siteHeader = document.getElementById('site-header');
+
+      function updateHeaderAppearance() {
+        if (!siteHeader) return;
+        const isMenuOpen = mobileNav && mobileNav.classList.contains('is-open');
+        if (window.scrollY > 60 || isMenuOpen) {
+          siteHeader.classList.remove('bg-gradient-to-b', 'from-black/60', 'via-black/30', 'to-transparent');
+          siteHeader.classList.add('bg-primary/95', 'backdrop-blur-md', 'border-b', 'border-accent', 'shadow-md');
+        } else {
+          siteHeader.classList.add('bg-gradient-to-b', 'from-black/60', 'via-black/30', 'to-transparent');
+          siteHeader.classList.remove('bg-primary/95', 'backdrop-blur-md', 'border-b', 'border-accent', 'shadow-md');
+        }
+      }
+
+      function setMobileMenuOpen(open) {
+        if (!menuBtn || !mobileNav) return;
+        mobileNav.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (menuIcon) {
+          menuIcon.textContent = open ? 'close' : 'menu';
+          menuIcon.classList.toggle('rotate-90', open);
+        }
+        updateHeaderAppearance();
+      }
+
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = mobileNav.classList.contains('is-open');
+          setMobileMenuOpen(!isOpen);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+            setMobileMenuOpen(false);
+            menuBtn.focus();
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (mobileNav.classList.contains('is-open') && siteHeader && !siteHeader.contains(e.target)) {
+            setMobileMenuOpen(false);
+          }
+        });
+      }
+      if (siteHeader) {
+        window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
+        updateHeaderAppearance();
+      }
+
+      // Page Top floating button
+      const pageTopBtn = document.getElementById('page-top-btn');
+      if (pageTopBtn) {
+        function updatePageTopVisibility() {
+          if (window.scrollY > 360) {
+            pageTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            pageTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            pageTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            pageTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        }
+        window.addEventListener('scroll', updatePageTopVisibility, { passive: true });
+        updatePageTopVisibility();
+        pageTopBtn.addEventListener('click', function () {
+          const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+  <button id="page-top-btn" type="button" aria-label="Lên đầu trang" title="Lên đầu trang" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-primary/95 backdrop-blur-md text-on-primary border border-sand/50 shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none hover:bg-accent hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sand">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+  </button>
+
+
+</body></html>
