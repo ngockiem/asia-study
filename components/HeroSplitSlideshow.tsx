@@ -69,7 +69,7 @@ export default function HeroSplitSlideshow({
       className={`relative overflow-hidden bg-primary text-on-primary ${minHeightClass} pt-24 lg:pt-28 flex items-center border-b border-sand/20`}
     >
       {/* Layer 1: 40% Left — Deep Burgundy + 2 Detailed 2D Gold/Ivory Illustrations */}
-      <div className="absolute inset-y-0 left-0 w-full lg:w-[40%] z-0 pointer-events-none select-none overflow-hidden flex flex-col bg-primary">
+      <div className="absolute inset-y-0 left-0 w-full lg:w-[calc(40%+50px)] z-0 pointer-events-none select-none overflow-hidden flex flex-col bg-primary">
         <div className="relative w-full h-1/2 overflow-hidden">
           <SmoothImage
             src="/images/shared_hero_2d_university_gatehouse_top_3x.webp"
@@ -105,7 +105,7 @@ export default function HeroSplitSlideshow({
       </div>
 
       {/* Layer 2: 60% Right — Automatic 3s Editorial Slideshow */}
-      <div className="hidden lg:block absolute inset-y-0 right-0 w-[60%] overflow-hidden z-10 border-l border-sand/45 pointer-events-none select-none bg-burgundy-deep">
+      <div className="hidden lg:block absolute inset-y-0 right-0 w-[calc(60%-50px)] overflow-hidden z-10 border-l border-sand/45 pointer-events-none select-none bg-burgundy-deep">
         {slides.map((slide, idx) =>
           loadedIndices.includes(idx) ? (
             <div

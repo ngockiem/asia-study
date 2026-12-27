@@ -9,11 +9,13 @@ import { HOME_HERO_SLIDES } from "@/lib/data/site";
 
 export default function HomeHero() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
   const slide = HOME_HERO_SLIDES[activeIndex];
 
   useEffect(() => {
+    if (isHovered) return;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,7 +25,7 @@ export default function HomeHero() {
       setActiveIndex((prev) => (prev + 1) % HOME_HERO_SLIDES.length);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isHovered, activeIndex]);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -35,8 +37,12 @@ export default function HomeHero() {
   return (
     <section
       id="hero-stage"
+      onMouseEnter={() => setIsHovered(true)}
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setParallax({ x: 0, y: 0 });
+      }}
       style={{ backgroundColor: slide.bgColor }}
       className="relative overflow-hidden bg-primary text-on-primary min-h-[700px] lg:h-[780px] pt-24 lg:pt-24 flex items-center transition-colors duration-700"
     >
